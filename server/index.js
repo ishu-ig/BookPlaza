@@ -14,7 +14,9 @@ const whitelist = [
     "http://localhost:8000",
     "http://localhost:4000",
     "https://bookplaza.onrender.com",
-    "https://book-plaza-theta.vercel.app"
+    "https://bookplaza-client.vercel.app",
+    "https://bookplaza.ishaanportfolio.com",
+    "https://admin-bookplaza.ishaanportfolio.com"
 ]
 
 const corsOptions = {
