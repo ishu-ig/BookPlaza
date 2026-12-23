@@ -13,7 +13,7 @@ const { Server } = require("socket.io")
 const dev = process.env.NODE_ENV !== "production"
 const nextApp = next({
     dev,
-    dir: path.join(__dirname, "../client"),
+    dir: path.join(__dirname, "../admin"),
 })
 const handle = nextApp.getRequestHandler()
 
@@ -21,8 +21,8 @@ var whitelist = [
     'http://localhost:3000',
     'http://localhost:8000',
     'http://localhost:4000',
-   'https://bookplaza.onrender.com',
-   'https://book-plaza-theta.vercel.app'
+    'https://bookplaza.onrender.com',
+    'https://book-plaza-theta.vercel.app'
 ]
 var corsOptions = {
     origin: function (origin, callback) {

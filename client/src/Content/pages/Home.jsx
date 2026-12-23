@@ -33,7 +33,7 @@ export default function Home() {
     return (
         <>
             {/* ── Carousel ── all height/style is in style.css, NOT inline ── */}
-            <div id="carouselId" className="carousel slide" data-bs-ride="carousel">
+            <div id="carouselId" className="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
                 <ol className="carousel-indicators">
                     {BannerStateData.map((_, index) => (
                         <li
@@ -50,39 +50,53 @@ export default function Home() {
                 <div className="carousel-inner" role="listbox">
                     {BannerStateData.map((item, index) => (
                         <div key={index} className={`carousel-item${index === 0 ? " active" : ""}`}>
-                            {/* NO inline style height, NO w-100 — handled entirely by style.css */}
                             <img
                                 src={item.pic}
                                 alt={item.title || `Banner ${index + 1}`}
                                 loading={index === 0 ? "eager" : "lazy"}
                             />
                             <div className="carousel-caption">
-                                <div className="container carousel-content">
-                                    <h6 className="animated fadeInUp">
-                                        Best Ecommerce Shopping Platform
-                                    </h6>
-                                    <h1 className="mb-4 animated fadeInRight text-capitalize">
+                                <div className="container carousel-content text-center">
+                                    <div className="carousel-badge animated fadeInUp">
+                                        <i className="fa-solid fa-feather me-2" />
+                                        Curated Literary Sanctuary
+                                    </div>
+                                    <h1 className="mb-3 animated fadeInRight text-capitalize carousel-title">
                                         {item.title}
                                     </h1>
-                                    <Link href="/shop">
-                                        <button
-                                            type="button"
-                                            className="px-4 py-sm-3 px-sm-5 btn btn-primary rounded-pill carousel-content-btn2 animated fadeInRight"
-                                        >
-                                            Shop Now
-                                        </button>
-                                    </Link>
+                                    <p className="carousel-subtitle animated fadeInUp d-none d-md-block">
+                                        Discover timeless classics, modern masterpieces, rare editions, and instant e-books delivered right to your door.
+                                    </p>
+                                    <div className="carousel-actions animated fadeInUp">
+                                        <Link href="/shop">
+                                            <button
+                                                type="button"
+                                                className="btn btn-primary rounded-pill carousel-content-btn2"
+                                            >
+                                                <span>Explore Shop</span>
+                                                <i className="fa-solid fa-arrow-right ms-2" />
+                                            </button>
+                                        </Link>
+                                        <Link href="/about" className="d-none d-sm-inline-block">
+                                            <button
+                                                type="button"
+                                                className="btn btn-outline-light rounded-pill carousel-content-btn-sec"
+                                            >
+                                                <span>Our Story</span>
+                                            </button>
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     ))}
                 </div>
 
-                <button className="carousel-control-prev" type="button" data-bs-target="#carouselId" data-bs-slide="prev">
+                <button className="carousel-control-prev" type="button" data-bs-target="#carouselId" data-bs-slide="prev" aria-label="Previous Slide">
                     <span className="carousel-control-prev-icon" aria-hidden="true" />
                     <span className="visually-hidden">Previous</span>
                 </button>
-                <button className="carousel-control-next" type="button" data-bs-target="#carouselId" data-bs-slide="next">
+                <button className="carousel-control-next" type="button" data-bs-target="#carouselId" data-bs-slide="next" aria-label="Next Slide">
                     <span className="carousel-control-next-icon" aria-hidden="true" />
                     <span className="visually-hidden">Next</span>
                 </button>

@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 const notifications = [
-  { to: "/users",    title: "New user registered",       time: "4 minutes ago"  },
-  { to: "/charts",   title: "Revenue target reached",    time: "32 minutes ago" },
-  { to: "/settings", title: "Security review completed", time: "1 hour ago"     },
+  { to: "/checkout",    title: "New order placed",          time: "Just now"      },
+  { to: "/user",        title: "New reader registered",     time: "15 mins ago"   },
+  { to: "/contactUs",   title: "Support ticket received",   time: "1 hour ago"    },
 ];
 
-const THEME_KEY = "adminHMD.colorTheme";
+const THEME_KEY = "bookplaza.admin.colorTheme";
 
 function getPreferredTheme() {
   const saved = localStorage.getItem(THEME_KEY);
@@ -20,7 +20,6 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-bs-theme", theme);
   localStorage.setItem(THEME_KEY, theme);
 }
-
 
 export default function Navbar({ toggleSidebar }) {
   const navigate = useNavigate();
@@ -44,7 +43,7 @@ export default function Navbar({ toggleSidebar }) {
         const res = await fetch(
           `${process.env.REACT_APP_BACKEND_SERVER}/api/user/${userId}`,
           {
-            headers: { Authorization: `Bearer ${token}` },
+            headers: { Authorization: token },
             signal: controller.signal,
           }
         );
@@ -65,7 +64,6 @@ export default function Navbar({ toggleSidebar }) {
     return () => controller.abort();
   }, [navigate]);
 
-  // Apply saved / preferred theme on first render
   useEffect(() => {
     applyTheme(getPreferredTheme());
   }, []);
@@ -80,21 +78,13 @@ export default function Navbar({ toggleSidebar }) {
     navigate("/login");
   }
 
-  // Prefer live API data for both avatar and display name so they never
-  // fall out of sync with each other.
-  const displayName = data?.name || localStorage.getItem("name") || "Admin";
+  const displayName = data?.name || localStorage.getItem("name") || "Store Admin";
+  const displayRole = data?.role || localStorage.getItem("role") || "Admin";
 
   return (
     <nav className="navbar admin-navbar navbar-expand bg-white">
-      <div
-  className="container-fluid px-2 px-md-3 px-lg-4"
-  style={{
-    width: window.innerWidth > 991 ? "98.7%" : "100%",
-    margin: "0 auto",
-  }}
->
-
-        {/* Hamburger — calls toggleSidebar from App */}
+      <div className="container-fluid px-3 px-lg-4">
+        {/* Hamburger Toggle */}
         <button
           className="sidebar-toggle"
           type="button"
@@ -105,72 +95,87 @@ export default function Navbar({ toggleSidebar }) {
           <span /><span /><span />
         </button>
 
+        {/* Global Catalog Search */}
         <form
           className="d-none d-md-flex ms-3 flex-grow-1 search-form"
           role="search"
           onSubmit={(e) => {
             e.preventDefault();
             const q = searchTerm.trim();
-            if (q) navigate(`/search?q=${encodeURIComponent(q)}`);
+            if (q) navigate(`/book?q=${encodeURIComponent(q)}`);
           }}
         >
-          <input
-            className="form-control search-input"
-            type="search"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search…"
-            aria-label="Search users, orders, reports"
-            title="Search users, orders, reports"
-          />
+          <div className="search-input-wrap position-relative w-100" style={{ maxWidth: 380 }}>
+            <i className="bi bi-search search-input-icon" />
+            <input
+              className="form-control search-input ps-5"
+              type="search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search books, orders, users…"
+              aria-label="Search catalog"
+            />
+          </div>
         </form>
 
-        <div className="navbar-actions ms-auto">
+        {/* Right Actions */}
+        <div className="navbar-actions ms-auto d-flex align-items-center gap-2">
 
-          {/* Theme toggle — handled entirely in React, no data-theme-toggle attr needed */}
+          {/* View Storefront Link */}
+          <a
+            href="http://localhost:3000"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-sm btn-outline-primary rounded-pill d-none d-sm-inline-flex align-items-center gap-2 px-3 py-1 fw-semibold text-decoration-none"
+            title="Open Customer Storefront"
+          >
+            <i className="fa-solid fa-store" />
+            <span>View Store</span>
+            <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: "10px" }} />
+          </a>
+
+          {/* Theme Toggle */}
           <button
             className="icon-button theme-toggle"
             type="button"
             onClick={handleThemeToggle}
             aria-label="Switch color theme"
-            title="Switch color theme"
+            title="Switch light/dark theme"
           >
             <ThemeIcon />
           </button>
 
-          {/* Notifications */}
+          {/* Notifications Dropdown */}
           <div className="dropdown">
             <button
               className="icon-button"
               type="button"
               data-bs-toggle="dropdown"
               aria-expanded="false"
-              aria-label={`Notifications${notifications.length ? `, ${notifications.length} unread` : ""}`}
+              aria-label="Notifications"
             >
-              {notifications.length > 0 && <span className="notification-dot"></span>}
-              <i className="bi bi-bell" aria-hidden="true"></i>
+              {notifications.length > 0 && <span className="notification-dot" />}
+              <i className="bi bi-bell" aria-hidden="true" />
             </button>
-            <div className="dropdown-menu dropdown-menu-end notification-menu">
-              <div className="dropdown-header fw-bold text-body">Notifications</div>
-              {notifications.length === 0 ? (
-                <div className="dropdown-item-text text-muted small px-3 py-2">
-                  You're all caught up.
-                </div>
-              ) : (
-                notifications.map(({ to, title, time }) => (
-                  <Link key={title} className="dropdown-item" to={to}>
-                    <span className="notification-title">{title}</span>
-                    <span className="notification-time">{time}</span>
-                  </Link>
-                ))
-              )}
+            <div className="dropdown-menu dropdown-menu-end notification-menu shadow-lg border-0">
+              <div className="dropdown-header fw-bold text-body d-flex justify-content-between align-items-center py-2 px-3">
+                <span>Recent Activity</span>
+                <span className="badge bg-primary-subtle text-primary rounded-pill">3 new</span>
+              </div>
+              <div className="dropdown-divider my-0" />
+              {notifications.map(({ to, title, time }, idx) => (
+                <Link key={idx} className="dropdown-item py-2 px-3 d-flex flex-column" to={to}>
+                  <span className="notification-title fw-semibold">{title}</span>
+                  <span className="notification-time text-muted small">{time}</span>
+                </Link>
+              ))}
             </div>
           </div>
 
-          {/* Profile */}
+          {/* Profile Dropdown */}
           <div className="dropdown">
             <button
-              className="profile-button dropdown-toggle d-flex align-items-center"
+              className="profile-button dropdown-toggle d-flex align-items-center gap-2"
               type="button"
               data-bs-toggle="dropdown"
               aria-expanded="false"
@@ -181,20 +186,40 @@ export default function Navbar({ toggleSidebar }) {
                 onError={() => setAvatarFailed(true)}
                 alt={displayName}
               />
-              <span className="profile-name d-none d-lg-inline text-truncate">
-                {displayName}
-              </span>
+              <div className="d-none d-lg-flex flex-column text-start" style={{ lineHeight: 1.2 }}>
+                <span className="profile-name fw-bold text-truncate" style={{ maxWidth: 140 }}>
+                  {displayName}
+                </span>
+                <span className="text-muted" style={{ fontSize: "11px" }}>
+                  {displayRole}
+                </span>
+              </div>
             </button>
-            <ul className="dropdown-menu dropdown-menu-end">
-              <li><Link className="dropdown-item" to="/profile">Profile</Link></li>
-              <li><Link className="dropdown-item" to="/settings">Account settings</Link></li>
-              <li><hr className="dropdown-divider" /></li>
+            <ul className="dropdown-menu dropdown-menu-end shadow-lg border-0">
+              <li className="px-3 py-2 border-bottom">
+                <p className="mb-0 fw-bold">{displayName}</p>
+                <small className="text-muted">{data?.email || "admin@bookplaza.com"}</small>
+              </li>
+              <li>
+                <Link className="dropdown-item py-2" to="/profile">
+                  <i className="bi bi-person me-2" />
+                  My Profile
+                </Link>
+              </li>
+              <li>
+                <Link className="dropdown-item py-2" to="/update-profile">
+                  <i className="bi bi-gear me-2" />
+                  Edit Profile
+                </Link>
+              </li>
+              <li><hr className="dropdown-divider my-1" /></li>
               <li>
                 <button
-                  className="dropdown-item text-danger w-100 text-start border-0 bg-transparent"
+                  className="dropdown-item text-danger py-2 w-100 text-start border-0 bg-transparent"
                   onClick={logout}
                 >
-                  Sign out
+                  <i className="bi bi-box-arrow-right me-2" />
+                  Sign Out
                 </button>
               </li>
             </ul>
@@ -206,14 +231,12 @@ export default function Navbar({ toggleSidebar }) {
   );
 }
 
-// Reads the current theme from <html> and renders the correct icon
 function ThemeIcon() {
   const [theme, setTheme] = React.useState(
     () => document.documentElement.getAttribute("data-theme") || "light"
   );
 
   useEffect(() => {
-    // Watch for external changes (e.g. main.js or system preference)
     const observer = new MutationObserver(() => {
       setTheme(document.documentElement.getAttribute("data-theme") || "light");
     });
@@ -223,7 +246,7 @@ function ThemeIcon() {
 
   return (
     <i
-      className={theme === "dark" ? "bi bi-sun" : "bi bi-moon-stars"}
+      className={theme === "dark" ? "bi bi-sun-fill" : "bi bi-moon-stars-fill"}
       aria-hidden="true"
     />
   );

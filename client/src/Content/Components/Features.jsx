@@ -6,12 +6,54 @@ import "swiper/css";
 import { Autoplay } from "swiper/modules";
 
 const features = [
-  { icon: "fa-solid fa-medal",        title: "Top Brands",        desc: "Curated authentic products from the world's most coveted labels — verified before they reach you.",   accentColor: "#D97706", accentBg: "rgba(245,158,11,0.10)",  number: "01" },
-  { icon: "fa-solid fa-shield-halved", title: "100% Original",    desc: "Every item passes our rigorous authenticity check. Zero counterfeits. Zero compromises. Ever.",       accentColor: "#059669", accentBg: "rgba(16,185,129,0.10)",   number: "02" },
-  { icon: "fa-solid fa-rotate-left",   title: "7-Day Returns",    desc: "Changed your mind? No questions asked. Free, hassle-free returns within 7 days of delivery.",         accentColor: "#2563EB", accentBg: "rgba(59,130,246,0.10)",   number: "03" },
-  { icon: "fa-solid fa-headset",       title: "24/7 Support",     desc: "Real humans, always on. Reach us anytime via live chat, phone call, or WhatsApp message.",            accentColor: "#DB2777", accentBg: "rgba(236,72,153,0.10)",   number: "04" },
-  { icon: "fa-solid fa-users",         title: "1 Lakh+ Customers",desc: "Trusted by over a lakh happy shoppers across India — and growing every single day.",                  accentColor: "#7C3AED", accentBg: "rgba(139,92,246,0.10)",   number: "05" },
-  { icon: "fa-solid fa-truck-fast",    title: "Express Delivery", desc: "Same-day and next-day delivery available in select cities. Track every step of the journey.",         accentColor: "#EA580C", accentBg: "rgba(249,115,22,0.10)",   number: "06" },
+  {
+    icon: "fa-solid fa-book-bookmark",
+    title: "Verified Editions",
+    desc: "100% genuine titles curated directly from reputed publishing houses and independent authors.",
+    accentColor: "#C4620C",
+    accentBg: "rgba(196,98,12,0.08)",
+    number: "01",
+  },
+  {
+    icon: "fa-solid fa-tablet-screen-button",
+    title: "Instant E-Books",
+    desc: "Read immediately in our online reader or download digital formats directly upon checkout.",
+    accentColor: "#0D7A50",
+    accentBg: "rgba(13,122,80,0.08)",
+    number: "02",
+  },
+  {
+    icon: "fa-solid fa-rotate-left",
+    title: "7-Day Hassle-Free Returns",
+    desc: "Read with complete confidence. Free, no-questions-asked returns within 7 days of delivery.",
+    accentColor: "#4355C4",
+    accentBg: "rgba(67,85,196,0.08)",
+    number: "03",
+  },
+  {
+    icon: "fa-solid fa-headset",
+    title: "Reader Concierge",
+    desc: "Dedicated support team for book inquiries, tracking assistance, and personalized recommendations.",
+    accentColor: "#C0183B",
+    accentBg: "rgba(192,24,59,0.08)",
+    number: "04",
+  },
+  {
+    icon: "fa-solid fa-users",
+    title: "1 Lakh+ Happy Readers",
+    desc: "A thriving community of book lovers discovering their next favorite read with BookPlaza.",
+    accentColor: "#7C3AED",
+    accentBg: "rgba(124,58,237,0.08)",
+    number: "05",
+  },
+  {
+    icon: "fa-solid fa-box-archive",
+    title: "Pristine Packaging",
+    desc: "Reinforced protective packaging ensures your physical books arrive in flawless mint condition.",
+    accentColor: "#EA580C",
+    accentBg: "rgba(234,88,12,0.08)",
+    number: "06",
+  },
 ];
 
 function FeatureCard({ icon, title, desc, accentColor, accentBg, number }) {
@@ -24,7 +66,7 @@ function FeatureCard({ icon, title, desc, accentColor, accentBg, number }) {
       <h3 className="feat-title">{title}</h3>
       <p className="feat-desc">{desc}</p>
       <Link href="/shop" className="feat-link" style={{ color: accentColor }}>
-        Explore <i className="fa-solid fa-arrow-right" />
+        Explore Books <i className="fa-solid fa-arrow-right" />
       </Link>
       <div className="feat-accent-line" style={{ background: accentColor }} />
     </div>
@@ -35,181 +77,211 @@ export default function Features() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
 
         .feat-section {
-          background: #FFFAF5;
-          padding: 100px 0 108px;
+          background: #FAF8F5;
+          padding: 80px 0 88px;
           position: relative;
           overflow: hidden;
+          font-family: 'Outfit', sans-serif;
         }
+
         .feat-section::before {
           content: '';
           position: absolute;
           top: -160px; right: -160px;
           width: 520px; height: 520px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(245,158,11,0.07) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(200,146,42,0.08) 0%, transparent 70%);
           pointer-events: none;
         }
 
         .feat-eyebrow {
-          display: inline-flex; align-items: center; gap: 10px;
-          font-family: 'DM Sans', sans-serif;
-          font-size: 11px; font-weight: 500;
-          letter-spacing: 0.22em; text-transform: uppercase;
-          color: #D97706; margin-bottom: 18px;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #C8922A;
+          margin-bottom: 12px;
         }
         .feat-eyebrow::before {
-          content: ''; display: block;
-          width: 28px; height: 1.5px; background: #D97706; flex-shrink: 0;
+          content: '';
+          display: block;
+          width: 24px;
+          height: 1.5px;
+          background: #C8922A;
+          flex-shrink: 0;
         }
 
         .feat-heading {
-          font-family: 'Syne', sans-serif;
-          font-size: clamp(30px, 4vw, 52px);
-          font-weight: 800; color: #1A1208;
-          line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 16px;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: clamp(28px, 3.8vw, 46px);
+          font-weight: 700;
+          color: #1A1208;
+          line-height: 1.12;
+          letter-spacing: -0.02em;
+          margin-bottom: 12px;
         }
-        .feat-heading em { font-style: italic; color: #D97706; }
+        .feat-heading em {
+          font-style: italic;
+          color: #C8922A;
+        }
 
         .feat-subhead {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 15px; font-weight: 300;
-          color: #7C6A52; max-width: 420px;
-          line-height: 1.78; margin-bottom: 0;
+          font-size: 14px;
+          font-weight: 300;
+          color: #7C6A52;
+          max-width: 440px;
+          line-height: 1.65;
+          margin-bottom: 0;
         }
 
         .feat-card {
           position: relative;
           background: #FFFFFF;
-          border: 1px solid #EDE3D5;
-          border-radius: 20px; padding: 32px 26px 30px;
-          height: 100%; overflow: hidden;
+          border: 1.5px solid #EBE4D8;
+          border-radius: 18px;
+          padding: 30px 24px 28px;
+          height: 100%;
+          overflow: hidden;
           transition: transform 0.35s cubic-bezier(.22,.68,0,1.2),
-                      border-color 0.3s, box-shadow 0.3s;
+                      border-color 0.3s,
+                      box-shadow 0.3s;
+          box-shadow: 0 4px 16px rgba(26,18,8,0.04);
         }
         .feat-card:hover {
-          transform: translateY(-8px);
-          border-color: #D9CCC0;
-          box-shadow: 0 24px 56px rgba(120,80,30,0.10);
+          transform: translateY(-6px);
+          border-color: #D5C8B4;
+          box-shadow: 0 16px 40px rgba(120,80,30,0.10);
         }
-        .feat-card:hover .feat-accent-line { width: 100%; }
-        .feat-card:hover .feat-icon-wrap { transform: scale(1.1) rotate(-6deg); }
+        .feat-card:hover .feat-accent-line {
+          width: 100%;
+        }
+        .feat-card:hover .feat-icon-wrap {
+          transform: scale(1.08) rotate(-4deg);
+        }
 
         .feat-number {
-          position: absolute; top: 22px; right: 22px;
-          font-family: 'Syne', sans-serif;
-          font-size: 11px; font-weight: 700;
-          letter-spacing: 0.12em; color: #D9CEC4;
+          position: absolute;
+          top: 22px;
+          right: 22px;
+          font-family: 'Outfit', sans-serif;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          color: #D5CEC4;
         }
 
         .feat-icon-wrap {
-          width: 52px; height: 52px; border-radius: 14px;
-          display: flex; align-items: center; justify-content: center;
-          font-size: 22px; margin-bottom: 20px;
+          width: 52px;
+          height: 52px;
+          border-radius: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 20px;
+          margin-bottom: 18px;
           transition: transform 0.3s ease;
         }
 
         .feat-title {
-          font-family: 'Syne', sans-serif;
-          font-size: 16px; font-weight: 700;
-          color: #1A1208; margin-bottom: 10px;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 17px;
+          font-weight: 700;
+          color: #1A1208;
+          margin-bottom: 8px;
           letter-spacing: -0.01em;
         }
 
         .feat-desc {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 13px; font-weight: 300;
-          color: #9A8472; line-height: 1.78; margin-bottom: 20px;
+          font-size: 13px;
+          font-weight: 300;
+          color: #6E5E4E;
+          line-height: 1.65;
+          margin-bottom: 18px;
         }
 
         .feat-link {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 12px; font-weight: 500;
-          letter-spacing: 0.05em; text-decoration: none;
-          display: inline-flex; align-items: center; gap: 7px;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.05em;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
           transition: gap 0.2s, opacity 0.2s;
         }
-        .feat-link:hover { gap: 12px; opacity: 0.7; text-decoration: none; }
-        .feat-link i { font-size: 11px; }
+        .feat-link:hover {
+          gap: 10px;
+          opacity: 0.85;
+          text-decoration: none;
+        }
+        .feat-link i {
+          font-size: 10px;
+        }
 
         .feat-accent-line {
-          position: absolute; bottom: 0; left: 0;
-          height: 2.5px; width: 34px;
-          border-radius: 0 2px 0 0;
-          transition: width 0.45s cubic-bezier(.22,.68,0,1.2);
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          height: 3px;
+          width: 32px;
+          border-radius: 0 3px 0 0;
+          transition: width 0.35s ease;
         }
 
-        .feat-stats-strip {
-          display: grid; grid-template-columns: repeat(4, 1fr);
-          gap: 1px; background: #EDE3D5;
-          border: 1px solid #EDE3D5; border-radius: 18px;
-          overflow: hidden; margin-top: 64px;
+        /* Swiper pagination dots */
+        .feat-swiper .swiper-pagination-bullet {
+          width: 8px;
+          height: 8px;
+          background: #D5CEC4;
+          opacity: 1;
+          transition: all 0.3s ease;
         }
-        @media (max-width: 576px) {
-          .feat-stats-strip { grid-template-columns: repeat(2, 1fr); }
+        .feat-swiper .swiper-pagination-bullet-active {
+          background: #C8922A;
+          width: 24px;
+          border-radius: 4px;
         }
-        .feat-stat {
-          background: #FFFFFF; padding: 30px 20px;
-          text-align: center; transition: background 0.25s;
-        }
-        .feat-stat:hover { background: #FFFAF5; }
-        .feat-stat-val {
-          font-family: 'Syne', sans-serif;
-          font-size: 26px; font-weight: 800;
-          color: #D97706; letter-spacing: -0.03em;
-          line-height: 1; margin-bottom: 7px;
-        }
-        .feat-stat-lbl {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 11px; font-weight: 300;
-          color: #9A8472; letter-spacing: 0.08em; text-transform: uppercase;
-        }
-
-        .feat-swiper .swiper-slide { height: auto; }
       `}</style>
 
       <section className="feat-section">
         <div className="container">
           <div className="row align-items-end mb-5">
             <div className="col-lg-7">
-              <div className="feat-eyebrow">Why ShopKaro</div>
-              <h2 className="feat-heading">Built for <em>smart</em><br />shoppers</h2>
-              <p className="feat-subhead">Six pillars that set us apart — from first browse to doorstep delivery.</p>
+              <span className="feat-eyebrow">The BookPlaza Standard</span>
+              <h2 className="feat-heading">
+                Crafted for <em>Book Lovers</em> &amp; Lifelong Learners
+              </h2>
+            </div>
+            <div className="col-lg-5">
+              <p className="feat-subhead">
+                Every title is hand-selected and handled with care — guaranteeing authentic editions, swift delivery, and an inspiring reading experience.
+              </p>
             </div>
           </div>
 
-          {/* Desktop grid */}
-          <div className="row g-3 d-none d-md-flex">
-            {features.map((f, i) => (
-              <div className="col-md-6 col-lg-4" key={i}><FeatureCard {...f} /></div>
+          <Swiper
+            className="feat-swiper"
+            modules={[Autoplay]}
+            autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+            spaceBetween={20}
+            slidesPerView={1}
+            breakpoints={{
+              576: { slidesPerView: 2, spaceBetween: 20 },
+              992: { slidesPerView: 3, spaceBetween: 24 },
+            }}
+          >
+            {features.map((feat, idx) => (
+              <SwiperSlide key={idx} style={{ height: "auto" }}>
+                <FeatureCard {...feat} />
+              </SwiperSlide>
             ))}
-          </div>
-
-          {/* Mobile swiper */}
-          <div className="d-md-none">
-            <Swiper
-              modules={[Autoplay]}
-              autoplay={{ delay: 2800, disableOnInteraction: false }}
-              spaceBetween={14}
-              slidesPerView={1.12}
-              loop
-              className="feat-swiper"
-            >
-              {features.map((f, i) => (
-                <SwiperSlide key={i}><FeatureCard {...f} /></SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
-
-          {/* Stats strip */}
-          <div className="feat-stats-strip">
-            <div className="feat-stat"><div className="feat-stat-val">1L+</div><div className="feat-stat-lbl">Customers</div></div>
-            <div className="feat-stat"><div className="feat-stat-val">500+</div><div className="feat-stat-lbl">Brands</div></div>
-            <div className="feat-stat"><div className="feat-stat-val">99%</div><div className="feat-stat-lbl">Authentic</div></div>
-            <div className="feat-stat"><div className="feat-stat-val">24/7</div><div className="feat-stat-lbl">Support</div></div>
-          </div>
+          </Swiper>
         </div>
       </section>
     </>

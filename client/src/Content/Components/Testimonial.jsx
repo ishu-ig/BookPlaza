@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect } from "react";
+import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -8,27 +9,27 @@ import { useDispatch, useSelector } from "react-redux";
 import { getTestimonial } from "../Redux/ActionCreartors/TestimonialActionCreators";
 
 const stats = [
-  { value: "10K+", label: "Happy customers" },
-  { value: "4.8★", label: "Average rating" },
-  { value: "99%", label: "Positive feedback" },
-  { value: "24/7", label: "Customer support" },
+  { value: "50,000+", label: "Books Delivered" },
+  { value: "4.9 ★", label: "Reader Rating" },
+  { value: "99.4%", label: "Satisfaction Rate" },
+  { value: "24 / 7", label: "Literary Support" },
 ];
 
 function avatarColor(name = "") {
   const colors = [
-    { bg: "#EDE9FE", text: "#5B21B6" },
-    { bg: "#D1FAE5", text: "#065F46" },
-    { bg: "#FEE2E2", text: "#991B1B" },
-    { bg: "#E0F2FE", text: "#075985" },
-    { bg: "#FEF3C7", text: "#92400E" },
-    { bg: "#FCE7F3", text: "#9D174D" },
+    { bg: "#FEF3E2", text: "#C4620C" },
+    { bg: "#EAF6F1", text: "#0D7A50" },
+    { bg: "#EEF0FF", text: "#4355C4" },
+    { bg: "#FFF0F4", text: "#C0183B" },
+    { bg: "#F3EEF9", text: "#7C3AED" },
+    { bg: "#FFF8E1", text: "#B45309" },
   ];
-  const idx = name.charCodeAt(0) % colors.length;
+  const idx = name.length ? name.charCodeAt(0) % colors.length : 0;
   return colors[idx];
 }
 
 function initials(name = "") {
-  return name
+  return (name || "Reader")
     .split(" ")
     .slice(0, 2)
     .map((w) => w[0])
@@ -51,168 +52,258 @@ export default function Testimonial() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
 
         .testi-section {
-          padding: 48px 0 56px;
-          background: #FFFAF5;
-          font-family: 'DM Sans', sans-serif;
+          padding: 72px 0 80px;
+          background: #FAF8F5;
+          font-family: 'Outfit', sans-serif;
+          position: relative;
+          overflow: hidden;
         }
 
         .testi-eyebrow {
-          display: inline-flex; align-items: center; gap: 8px;
-          font-size: 10px; font-weight: 500;
-          letter-spacing: 0.22em; text-transform: uppercase;
-          color: #D97706; margin-bottom: 10px;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: #C8922A;
+          margin-bottom: 10px;
         }
         .testi-eyebrow::before {
-          content: ''; display: block;
-          width: 22px; height: 1.5px; background: #D97706; flex-shrink: 0;
+          content: '';
+          display: block;
+          width: 24px;
+          height: 1.5px;
+          background: #C8922A;
+          flex-shrink: 0;
         }
 
         .testi-title {
-          font-family: 'Syne', sans-serif;
-          font-size: clamp(20px, 2.8vw, 32px);
-          font-weight: 800; color: #1A1208;
-          letter-spacing: -0.02em; margin-bottom: 6px;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: clamp(26px, 3.5vw, 40px);
+          font-weight: 700;
+          color: #1A1208;
+          letter-spacing: -0.02em;
+          margin-bottom: 8px;
+        }
+        .testi-title em {
+          font-style: italic;
+          color: #C8922A;
         }
 
         .testi-sub {
-          font-size: 13px; font-weight: 300;
-          color: #7C6A52; margin-bottom: 0;
+          font-size: 14px;
+          font-weight: 300;
+          color: #7C6A52;
+          margin-bottom: 0;
         }
 
         /* Card */
         .testi-card {
           background: #FFFFFF;
-          border: 1px solid #EDE3D5;
-          border-radius: 16px;
-          padding: 16px 16px;
+          border: 1.5px solid #EBE4D8;
+          border-radius: 18px;
+          padding: 24px;
           display: flex;
           flex-direction: column;
           height: 100%;
-          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+          box-shadow: 0 4px 16px rgba(26,18,8,0.03);
+          position: relative;
         }
         .testi-card:hover {
-          transform: translateY(-3px);
-          border-color: #D9CCC0;
-          box-shadow: 0 12px 32px rgba(120,80,30,0.09);
+          transform: translateY(-5px);
+          border-color: #D5C8B4;
+          box-shadow: 0 16px 36px rgba(120,80,30,0.09);
         }
 
-        .testi-avatar {
-          width: 38px; height: 38px;
-          border-radius: 50%; object-fit: cover; flex-shrink: 0;
-        }
-
-        .testi-avatar-fallback {
-          width: 38px; height: 38px;
-          border-radius: 50%;
-          display: flex; align-items: center; justify-content: center;
-          font-size: 12px; font-weight: 700; flex-shrink: 0;
-        }
-
-        .testi-name {
-          font-family: 'Syne', sans-serif;
-          font-size: 13px; font-weight: 700;
-          color: #1A1208; margin-bottom: 1px;
-        }
-
-        .testi-stars {
-          font-size: 11px; color: #D97706; letter-spacing: 1px;
+        .testi-quote-icon {
+          font-size: 28px;
+          color: rgba(200, 146, 42, 0.25);
+          line-height: 1;
+          margin-bottom: 12px;
+          font-family: 'Playfair Display', Georgia, serif;
         }
 
         .testi-message {
-          font-size: 13px; color: #7C6A52;
-          line-height: 1.7; font-style: italic; flex: 1;
+          font-size: 13.5px;
+          color: #5C4D3E;
+          line-height: 1.7;
+          font-style: italic;
+          flex: 1;
           display: -webkit-box;
           -webkit-line-clamp: 4;
           -webkit-box-orient: vertical;
           overflow: hidden;
+          margin-bottom: 16px;
         }
 
-        .testi-quote {
-          font-size: 32px; color: #EDE3D5;
-          line-height: 1; margin-bottom: 6px;
-          font-family: Georgia, serif; font-style: normal;
+        .testi-avatar {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          object-fit: cover;
+          flex-shrink: 0;
+          border: 2px solid #EBE4D8;
+        }
+
+        .testi-avatar-fallback {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 13px;
+          font-weight: 700;
+          flex-shrink: 0;
+        }
+
+        .testi-name {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 15px;
+          font-weight: 700;
+          color: #1A1208;
+          margin-bottom: 2px;
+        }
+
+        .testi-stars {
+          font-size: 11px;
+          color: #C8922A;
+          letter-spacing: 1px;
+        }
+
+        .testi-verified {
+          font-size: 10px;
+          color: #0D7A50;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 3px;
+          margin-left: 6px;
         }
 
         /* Swiper dots */
         .testi-swiper .swiper-pagination-bullet {
-          background: #D9CEC4; opacity: 1; width: 7px; height: 7px;
+          background: #D5CEC4;
+          opacity: 1;
+          width: 8px;
+          height: 8px;
+          transition: all 0.3s ease;
         }
         .testi-swiper .swiper-pagination-bullet-active {
-          background: #D97706; width: 20px; border-radius: 4px;
+          background: #C8922A;
+          width: 24px;
+          border-radius: 4px;
         }
 
         /* Stat cards */
         .stat-card {
           background: #FFFFFF;
-          border: 1px solid #EDE3D5;
-          border-radius: 12px; padding: 14px 10px; text-align: center;
-          transition: border-color 0.2s, box-shadow 0.2s;
+          border: 1.5px solid #EBE4D8;
+          border-radius: 16px;
+          padding: 18px 12px;
+          text-align: center;
+          transition: all 0.25s ease;
+          box-shadow: 0 2px 8px rgba(26,18,8,0.03);
         }
         .stat-card:hover {
-          border-color: #D9CCC0;
-          box-shadow: 0 6px 18px rgba(120,80,30,0.07);
+          border-color: #C8922A;
+          transform: translateY(-3px);
+          box-shadow: 0 8px 24px rgba(200,146,42,0.12);
         }
 
         .stat-value {
-          font-family: 'Syne', sans-serif;
-          font-size: 20px; font-weight: 800;
-          color: #D97706; letter-spacing: -0.02em; margin-bottom: 2px;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 22px;
+          font-weight: 700;
+          color: #C8922A;
+          letter-spacing: -0.01em;
+          margin-bottom: 2px;
         }
 
         .stat-label {
-          font-size: 11px; font-weight: 300; color: #9A8472;
-          letter-spacing: 0.06em; text-transform: uppercase;
+          font-size: 11px;
+          font-weight: 600;
+          color: #7C6A52;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
         }
 
         /* CTA banner */
         .testi-cta {
-          background: #1A1208;
-          border-radius: 16px; padding: 28px 32px;
-          color: #fff; margin-top: 36px;
-          position: relative; overflow: hidden;
+          background: linear-gradient(145deg, #181009 0%, #24141A 100%);
+          border-radius: 20px;
+          padding: 36px 40px;
+          color: #fff;
+          margin-top: 48px;
+          position: relative;
+          overflow: hidden;
+          border: 1px solid rgba(200, 146, 42, 0.2);
+          box-shadow: 0 16px 40px rgba(26,18,8,0.25);
         }
         .testi-cta::before {
           content: '';
-          position: absolute; top: -60px; right: -60px;
-          width: 220px; height: 220px; border-radius: 50%;
-          background: radial-gradient(circle, rgba(217,119,6,0.15) 0%, transparent 70%);
+          position: absolute;
+          top: -80px;
+          right: -80px;
+          width: 280px;
+          height: 280px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(200,146,42,0.18) 0%, transparent 70%);
           pointer-events: none;
         }
 
         .testi-cta h2 {
-          font-family: 'Syne', sans-serif;
-          font-size: clamp(16px, 2vw, 22px); font-weight: 800;
-          color: #FFFAF5; margin-bottom: 6px; letter-spacing: -0.02em;
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: clamp(20px, 2.5vw, 28px);
+          font-weight: 700;
+          color: #FDFAF5;
+          margin-bottom: 6px;
+          letter-spacing: -0.01em;
         }
 
         .testi-cta p {
-          font-size: 13px; font-weight: 300;
-          color: rgba(255,250,245,0.65); margin-bottom: 0;
+          font-size: 14px;
+          font-weight: 300;
+          color: rgba(253,250,245,0.75);
+          margin-bottom: 0;
+          max-width: 500px;
         }
 
         .btn-cta-shop {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 12px; font-weight: 500;
-          padding: 10px 24px; border-radius: 100px;
-          background: #D97706; border: none;
-          color: #fff; text-decoration: none;
-          display: inline-block; letter-spacing: 0.04em;
+          font-size: 12.5px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 12px 28px;
+          border-radius: 100px;
+          background: linear-gradient(135deg, #C8922A 0%, #A87520 100%);
+          border: none;
+          color: #1A1208;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
           transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
           white-space: nowrap;
+          box-shadow: 0 4px 16px rgba(200,146,42,0.35);
         }
         .btn-cta-shop:hover {
           transform: translateY(-2px);
-          background: #B45309;
-          box-shadow: 0 8px 24px rgba(180,83,9,0.30);
-          color: #fff; text-decoration: none;
+          background: linear-gradient(135deg, #E0A638 0%, #C8922A 100%);
+          box-shadow: 0 8px 24px rgba(200,146,42,0.5);
+          color: #1A1208;
+          text-decoration: none;
         }
 
         @media (max-width: 575px) {
-          .testi-section { padding: 36px 0 44px; }
-          .testi-cta { padding: 22px 20px; }
+          .testi-section { padding: 48px 0 56px; }
+          .testi-cta { padding: 24px 20px; }
         }
       `}</style>
 
@@ -220,12 +311,14 @@ export default function Testimonial() {
         <div className="container">
 
           {/* Heading */}
-          <div className="text-center mb-4">
+          <div className="text-center mb-5">
             <div className="testi-eyebrow" style={{ justifyContent: "center" }}>
-              Social proof
+              Social Proof &amp; Reviews
             </div>
-            <h2 className="testi-title">What our clients say</h2>
-            <p className="testi-sub">Real feedback from verified buyers</p>
+            <h2 className="testi-title">
+              What Our <em>Readers</em> Say
+            </h2>
+            <p className="testi-sub">Genuine reflections from passionate book enthusiasts</p>
           </div>
 
           {/* Swiper */}
@@ -233,23 +326,25 @@ export default function Testimonial() {
             loop
             grabCursor
             pagination={{ clickable: true }}
-            autoplay={{ delay: 3500, disableOnInteraction: false }}
+            autoplay={{ delay: 4000, disableOnInteraction: false }}
             modules={[Pagination, Autoplay]}
             breakpoints={{
-              0:    { slidesPerView: 1, spaceBetween: 12 },
-              640:  { slidesPerView: 2, spaceBetween: 16 },
-              1024: { slidesPerView: 3, spaceBetween: 20 },
+              0:    { slidesPerView: 1, spaceBetween: 16 },
+              640:  { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 24 },
             }}
-            className="testi-swiper pb-4"
+            className="testi-swiper pb-4 mb-4"
           >
             {active.map((item) => {
               const av = avatarColor(item.name);
               return (
                 <SwiperSlide key={item._id} style={{ height: "auto" }}>
                   <div className="testi-card">
-                    <div className="testi-quote">"</div>
+                    <div className="testi-quote-icon">
+                      <i className="fa-solid fa-quote-left" />
+                    </div>
                     <p className="testi-message">{item.message}</p>
-                    <div className="d-flex align-items-center gap-2 mt-2">
+                    <div className="d-flex align-items-center gap-3 mt-auto pt-2 border-top" style={{ borderColor: "#F2EDE6" }}>
                       {item.pic ? (
                         <img
                           src={item.pic}
@@ -265,7 +360,12 @@ export default function Testimonial() {
                         </div>
                       )}
                       <div>
-                        <div className="testi-name">{item.name}</div>
+                        <div className="testi-name">
+                          {item.name}
+                          <span className="testi-verified">
+                            <i className="fa-solid fa-circle-check" /> Verified
+                          </span>
+                        </div>
                         <div className="testi-stars">★★★★★</div>
                       </div>
                     </div>
@@ -276,7 +376,7 @@ export default function Testimonial() {
           </Swiper>
 
           {/* Stats */}
-          <div className="row g-2 mt-1">
+          <div className="row g-3 mt-2">
             {stats.map((s) => (
               <div className="col-6 col-md-3" key={s.label}>
                 <div className="stat-card">
@@ -288,14 +388,15 @@ export default function Testimonial() {
           </div>
 
           {/* CTA */}
-          <div className="testi-cta d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+          <div className="testi-cta d-flex flex-column flex-md-row align-items-center justify-content-between gap-4">
             <div>
-              <h2>Join thousands of happy customers</h2>
-              <p>Experience quality products and trusted service, delivered fast.</p>
+              <h2>Begin Your Next Chapter Today</h2>
+              <p>Discover rare titles, bestselling fiction, academic textbooks, and instant e-books.</p>
             </div>
-            <a href="/shop" className="btn-cta-shop flex-shrink-0">
-              Start shopping →
-            </a>
+            <Link href="/shop" className="btn-cta-shop flex-shrink-0">
+              <span>Start Exploring</span>
+              <i className="fa-solid fa-arrow-right" />
+            </Link>
           </div>
 
         </div>
